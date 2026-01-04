@@ -62,7 +62,7 @@ PluginComponent {
                 rebuildTree()
             } else {
                 loadingPath = path
-                childLoadProcess.command = ["sh", "-c", "({ du -h --max-depth=1 '" + path + "' 2>/dev/null | sed 's/$/\\td/'; find '" + path + "' -maxdepth 1 -type f -exec sh -c 'du -h \"$1\" | sed \"s/$/\\tf/\"' _ {} \\; 2>/dev/null; } | sort -hr | head -30)"]
+                childLoadProcess.command = ["sh", "-c", "du -hx --max-depth=1 '" + path + "' 2>/dev/null | sed 's/$/\\td/' | sort -hr | head -30"]
                 childLoadProcess.running = true
             }
         }
@@ -157,7 +157,7 @@ PluginComponent {
 
     Process {
         id: rootDirsProcess
-        command: ["sh", "-c", "({ du -h --max-depth=1 / 2>/dev/null | sed 's/$/\\td/'; find / -maxdepth 1 -type f -exec sh -c 'du -h \"$1\" | sed \"s/$/\\tf/\"' _ {} \\; 2>/dev/null; } | sort -hr | head -30)"]
+        command: ["sh", "-c", "du -hx --max-depth=1 / 2>/dev/null | sed 's/$/\\td/' | sort -hr | head -30"]
         running: false
 
         stdout: SplitParser {
