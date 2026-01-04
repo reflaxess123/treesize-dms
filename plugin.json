@@ -1,0 +1,13 @@
+{
+    "id": "diskUsageFlyingkuskus",
+    "name": "Disk Scanner (flyingkuskus)",
+    "description": "Monitor disk space and view largest directories on click",
+    "version": "1.0.0",
+    "license": "MIT",
+    "author": "flyingkuskus",
+    "icon": "hard_drive",
+    "component": "./DiskUsageWidget.qml",
+    "permissions": [
+        "settings_read"
+    ]
+}
